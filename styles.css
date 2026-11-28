@@ -642,6 +642,10 @@ body:has(.modal:target) {
 
 @media (max-width: 800px) {
 
+  .home-image {
+  display: none;
+  }
+
   .modal-head,
   .modal-body {
     padding: 18px;
