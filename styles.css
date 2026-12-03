@@ -643,7 +643,7 @@ body:has(.modal:target) {
 @media (max-width: 800px) {
 
   .home-image {
-  display: none;
+    display: none;
   }
 
   .modal-head,
@@ -800,5 +800,262 @@ body {
 
   #contact .contact-links a:hover {
     transform: none;
+  }
+}
+
+
+.travel-break {
+  position: relative;
+  overflow: hidden;
+  min-height: calc(100vh - 120px);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  --topo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='700' viewBox='0 0 1200 700' fill='none' stroke='%23ffffff' stroke-opacity='.09' stroke-width='2'%3E%3Cg transform='rotate(-12 600 350)'%3E%3Cellipse cx='600' cy='350' rx='560' ry='320'/%3E%3Cellipse cx='600' cy='350' rx='480' ry='260'/%3E%3Cellipse cx='600' cy='350' rx='400' ry='205'/%3E%3Cellipse cx='600' cy='350' rx='320' ry='150'/%3E%3Cellipse cx='600' cy='350' rx='240' ry='100'/%3E%3Cellipse cx='600' cy='350' rx='160' ry='55'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.travel-break::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--topo) center / auto 125% no-repeat;
+  pointer-events: none;
+}
+
+.travel-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+}
+
+/* sage section: solid color with a photo placeholder frame */
+.travel-sage {
+  background: var(--sage);
+  color: var(--forest);
+  --topo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='700' viewBox='0 0 1200 700' fill='none' stroke='%232D4A3E' stroke-opacity='.12' stroke-width='2'%3E%3Cg transform='rotate(-12 600 350)'%3E%3Cellipse cx='600' cy='350' rx='560' ry='320'/%3E%3Cellipse cx='600' cy='350' rx='480' ry='260'/%3E%3Cellipse cx='600' cy='350' rx='400' ry='205'/%3E%3Cellipse cx='600' cy='350' rx='320' ry='150'/%3E%3Cellipse cx='600' cy='350' rx='240' ry='100'/%3E%3Cellipse cx='600' cy='350' rx='160' ry='55'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* photo sections: the photo sits under a dark overlay so the text stays readable.
+   If a photo file is missing, the overlay shows over a solid color instead. */
+.travel-bg {
+  color: var(--cream);
+}
+
+.travel-bg-1 {
+  background:
+    linear-gradient(to bottom, rgba(26, 28, 30, 0.62), rgba(26, 28, 30, 0.76)),
+    url("assets/wander-1-image.jpg") center / cover no-repeat,
+    var(--forest);
+}
+
+.travel-bg-3 {
+  background:
+    linear-gradient(to bottom, rgba(26, 28, 30, 0.66), rgba(26, 28, 30, 0.8)),
+    url("assets/wander-3-image.jpg") center / cover no-repeat,
+    var(--charcoal);
+}
+
+.travel-bg-4 {
+  background:
+    linear-gradient(to bottom, rgba(26, 28, 30, 0.66), rgba(45, 74, 62, 0.9)),
+    url("assets/wander-4-image.jpg") center / cover no-repeat,
+    var(--forest);
+}
+
+.travel-bg .travel-quote,
+.travel-bg .travel-cite,
+.travel-bg .travel-note {
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
+}
+
+/* photo placeholder frame (sage section) */
+.travel-photo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: min(560px, 100%);
+  height: 220px;
+  border: 2px dashed currentColor;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  font-weight: 600;
+}
+
+.travel-photo i {
+  font-size: 2rem;
+  opacity: 0.8;
+}
+
+.travel-photo span {
+  font-size: 0.95rem;
+  opacity: 0.85;
+}
+
+.travel-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.travel-photo:has(img) {
+  border: 0;
+}
+
+/* the quote or fact is the focal point */
+.travel-quote {
+  max-width: 22ch;
+  font-family: "Bitter", Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  line-height: 1.18;
+}
+
+/* two-sentence facts get a wider measure */
+.travel-sage .travel-quote,
+.travel-bg-4 .travel-quote {
+  max-width: 30ch;
+  font-size: clamp(1.9rem, 4.4vw, 3.3rem);
+  line-height: 1.25;
+}
+
+.travel-cite {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.travel-bg .travel-cite {
+  color: var(--sage);
+}
+
+.travel-note {
+  max-width: 34ch;
+  font-family: "Bitter", Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(1.35rem, 2.6vw, 1.9rem);
+  line-height: 1.35;
+}
+
+@media (max-width: 800px) {
+  .travel-photo {
+    height: 170px;
+  }
+
+  .travel-inner {
+    gap: 20px;
+  }
+}
+
+/* nav highlight*/
+
+body {
+  timeline-scope: --tl-home, --tl-about, --tl-products, --tl-gallery, --tl-contact,
+    --tl-w1, --tl-w2, --tl-w3, --tl-w4;
+}
+
+#wander-1,
+#wander-2,
+#wander-3,
+#wander-4 {
+  view-timeline-axis: block;
+  view-timeline-inset: 49% 49%;
+}
+
+#wander-1 {
+  view-timeline-name: --tl-w1;
+}
+
+#wander-2 {
+  view-timeline-name: --tl-w2;
+}
+
+#wander-3 {
+  view-timeline-name: --tl-w3;
+}
+
+#wander-4 {
+  view-timeline-name: --tl-w4;
+}
+
+@supports (animation-timeline: view()) {
+
+  header nav a[href="#home"],
+  header nav a[href="#about"],
+  header nav a[href="#products"],
+  header nav a[href="#gallery"],
+  header nav a[href="#contact"] {
+    animation-name: nav-active, nav-active;
+    animation-timing-function: linear, linear;
+    animation-fill-mode: both, both;
+    animation-range: cover 0% cover 100%, cover 0% cover 100%;
+  }
+
+  header nav a[href="#home"] {
+    animation-timeline: --tl-home, --tl-w1;
+  }
+
+  header nav a[href="#about"] {
+    animation-timeline: --tl-about, --tl-w2;
+  }
+
+  header nav a[href="#products"] {
+    animation-timeline: --tl-products, --tl-w3;
+  }
+
+  header nav a[href="#gallery"] {
+    animation-timeline: --tl-gallery, --tl-w4;
+  }
+
+  header nav a[href="#contact"] {
+    animation-timeline: --tl-contact, --tl-contact;
+  }
+}
+
+/* modal nga ma center */
+
+.modal .product-grid,
+.modal .gallery-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.modal .product-grid {
+  gap: 28px;
+}
+
+.modal .gallery-grid {
+  gap: 32px;
+}
+
+.modal .product-grid>.card,
+.modal .gallery-grid>.card {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+/* products: 2 columns on tablet, 3 on desktop */
+@media (min-width: 801px) {
+  .modal .product-grid>.card {
+    flex-basis: calc((100% - 28px) / 2);
+  }
+}
+
+@media (min-width: 1104px) {
+  .modal .product-grid>.card {
+    flex-basis: calc((100% - 56px) / 3);
+  }
+}
+
+/* gallery: 2 columns once the modal is wide enough */
+@media (min-width: 960px) {
+  .modal .gallery-grid>.card {
+    flex-basis: calc((100% - 32px) / 2);
   }
 }
