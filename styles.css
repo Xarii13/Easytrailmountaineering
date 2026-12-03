@@ -832,15 +832,13 @@ body {
   gap: 26px;
 }
 
-/* sage section: solid color with a photo placeholder frame */
 .travel-sage {
   background: var(--sage);
   color: var(--forest);
   --topo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='700' viewBox='0 0 1200 700' fill='none' stroke='%232D4A3E' stroke-opacity='.12' stroke-width='2'%3E%3Cg transform='rotate(-12 600 350)'%3E%3Cellipse cx='600' cy='350' rx='560' ry='320'/%3E%3Cellipse cx='600' cy='350' rx='480' ry='260'/%3E%3Cellipse cx='600' cy='350' rx='400' ry='205'/%3E%3Cellipse cx='600' cy='350' rx='320' ry='150'/%3E%3Cellipse cx='600' cy='350' rx='240' ry='100'/%3E%3Cellipse cx='600' cy='350' rx='160' ry='55'/%3E%3C/g%3E%3C/svg%3E");
 }
 
-/* photo sections: the photo sits under a dark overlay so the text stays readable.
-   If a photo file is missing, the overlay shows over a solid color instead. */
+
 .travel-bg {
   color: var(--cream);
 }
