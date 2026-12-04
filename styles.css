@@ -364,6 +364,33 @@ header nav a.active {
   font-weight: 400;
   color: var(--stone);
 }
+.price-list {
+  list-style: none;
+  margin: 0.75rem 0;
+  padding: 0;
+}
+
+.price-list li {
+  display: flex;
+  flex-direction: column;  
+  padding: 0.5rem 0;
+  border-bottom: 1px dashed #ddd;
+}
+
+.price-list li:last-child {
+  border-bottom: none;
+}
+
+.price-list .amount {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #d96a2b;
+}
+
+.price-list small {
+  font-size: 0.85rem;
+  color: #666;
+}
 
 #gallery {
   background: var(--cream);
