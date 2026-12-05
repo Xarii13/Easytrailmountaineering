@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting...</title>
+  <script>
+    const currentURL = window.location.href;
+    const lowerCaseURL = currentURL.toLowerCase();
+    
+    if (currentURL !== lowerCaseURL) {
+      window.location.replace(lowerCaseURL);
+    }
+  </script>
+</head>
+<body>
+  <p>Page not found. Redirecting...</p>
+</body>
+</html>
